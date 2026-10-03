@@ -1,0 +1,84 @@
+# Meeting 1: Project Selection & Proposal Kickoff
+
+**Course:** DIGT1161 Communication & Teamwork in Software Development
+**Team:** A+ Monsters
+**Date:** September 27, 2026
+**Format:** Google Meet
+
+## Attendees
+
+| Name | Role |
+| --- | --- |
+| Dhwani Patel | Coordinator / Facilitator / Documentation |
+| Yuhong Lin | QA / Reviewer |
+| Yvonne Lu | Dev / Prototype Lead |
+| Nicole Gililov | Design / Architecture |
+
+*Roles are flexible. Members pick up tickets across roles as they come up.*
+
+---
+
+## Agenda
+
+1. Choose the group project
+2. Start the project proposal
+3. Agree on tools and communication
+
+---
+
+## Discussion
+
+### 1. Project selection
+
+- The team voted on the shortlisted ideas. All four members voted for the **Code Review App** ("Duolingo for programmers"): a 5-minute daily habit that trains learners to read and review code (spot the bug, predict the output, check AI-written code), with study groups sharing a streak.
+
+### 2. Proposal due date
+
+- The course syllabus lists the project proposal as due **October 30**, but the eClass submission page shows **October 4**.
+- The professor reportedly said it would be due once classes resume, so the team wants written confirmation.
+- The team agreed to start drafting now so the proposal is ready either way.
+
+### 3. Project proposal
+
+- The team began filling in the proposal template during the meeting and completed a first draft afterwards, covering:
+  - Executive summary and MVP scope (sign-up, study groups, daily challenges, points and group streaks, one programming language, responsive web app)
+  - Proto-persona and problem statement (students who struggle to review AI-generated code)
+  - Creative Problem Solving: alternatives considered and why micro-learning was chosen
+  - Development approach, tools and communication plan
+- Still to complete: mini-personas (Section 3), user stories and acceptance criteria (Section 4), and the AI use appendix.
+
+### 4. Tools and communication
+
+- **Approach:** Agile with a Kanban board (Backlog → In Progress → In Review → Done)
+- **Project management:** Github Project
+- **Version control:** Git / GitHub
+- **Proposed tech stack:** Next.js / React, Supabase; React Native to be considered for mobile
+- **Meetings:** bi-weekly on Google Meet
+- **Stand-ups:** weekly, through WhatsApp
+- **Group chat:** WhatsApp
+
+---
+
+## Decisions Made
+
+- The group project will be the **Code Review App**.
+- The team will use **Agile Kanban**, managed in **Github**.
+- Communication will run through **WhatsApp** (chat and weekly stand-ups) and **Google Meet** (bi-weekly meetings).
+
+---
+
+## Action Items
+
+| Task | Owner | Status |
+| --- | --- | --- |
+| Start filling in the project proposal draft | Yvonne Lu | In progress |
+| Email the professor to confirm the proposal due date (Oct 4 vs Oct 30) | Yvonne Lu | Done |
+| Create the Kanban board for project management | Dhwani Patel | In Progress |
+| Create the team WhatsApp group chat | Yuhong Lin | Done |
+| Complete remaining proposal sections (mini-personas, user stories, acceptance criteria, AI appendix) | All | In Progress |
+
+---
+
+## Next Meeting
+
+**Agenda:** Review the Kanban board, finish and submit the proposal.
