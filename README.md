@@ -1,7 +1,7 @@
 # CodeStreak
 DIGT1161- Group Project- Code Review App
 
-**Project Docs**
+## Project Docs
 
 - **Wiki**
   - [Wiki Home](../../wiki)
