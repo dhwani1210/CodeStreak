@@ -1,11 +1,11 @@
 # Data & Content
 
 ## Context
-This section covers what data CodeStreak saves and where the challenge content comes from. App data (accounts, sessions, streaks, groups) lives in the backend (Supabase, as chosen in Meeting 01). Challenge content lives as files in this repo so the team can review it through pull requests (F-32). Each item links to the user stories (US-1 to US-8) and the feature list (F-xx).
+This section covers what data CodeStreak saves and where the challenge content comes from. App data (accounts, sessions, streaks, groups) lives in the backend (Supabase is the proposed option from Meeting 01; not final yet). Challenge content lives as files in this repo so the team can review it through pull requests (F-32). Each item links to the user stories (US-1 to US-8) and the feature list (F-xx).
 
 ## Content
 
-### App data (saved in Supabase)
+### App data (saved in the backend; Supabase proposed)
 
 | Entity | Key fields | Supports |
 |--------|-----------|----------|
@@ -43,10 +43,10 @@ This section covers what data CodeStreak saves and where the challenge content c
 
 ## Decisions (if any)
 - Store challenge content as files in the repo, not in the database, so it can be reviewed through PRs. Team, proposal (Sept 2026).
-- Use Supabase for accounts, sessions, streaks and groups. Team, Sept 27, 2026 (Meeting 01).
 
 ## Next Steps
+- [ ] Confirm the backend (Supabase proposed in Meeting 01) (Team, Dec 7, 2026)
 - [ ] Agree on challenges per session: US-3 says 3, F-06 says 5 (Team, Dec 7, 2026)
 - [ ] Agree on the group streak rule: US-8 says all members, F-22 says 3 of 4 (Team, Dec 7, 2026)
 - [ ] Write the challenge template file (F-33) (Dhwani, Dec 7, 2026)
-- [ ] Create the Supabase tables from the list above (Dev Lead, Dec 14, 2026)
+- [ ] Create the backend tables from the list above (Dev Lead, Dec 14, 2026)
