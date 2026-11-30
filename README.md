@@ -1,8 +1,7 @@
 # CodeStreak
-DIGT1161- Group Project- Code Review App
+Code Review App is a 5-minute daily habit that trains learners to read and review code, with their study group sharing a streak.
 
 ## Project Docs
-
 - **Wiki**
   - [Wiki Home](../../wiki)
   - [Design (Wiki)](../../wiki/Design)
@@ -10,5 +9,3 @@ DIGT1161- Group Project- Code Review App
 
 - **In-Repo Drafts (reviewed via PRs)**
   - [Design: User Stories & Acceptance](Docs/design/user-stories.md)
-
-Code Review App is a 5-minute daily habit that trains learners to read and review code, with their study group sharing a streak.
