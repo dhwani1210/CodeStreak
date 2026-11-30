@@ -1,4 +1,5 @@
 # CodeStreak
+
 Code Review App is a 5-minute daily habit that trains learners to read and review code, with their study group sharing a streak.
 
 ## Project Docs
@@ -9,3 +10,4 @@ Code Review App is a 5-minute daily habit that trains learners to read and revie
 
 - **In-Repo Drafts (reviewed via PRs)**
   - [Design: User Stories & Acceptance](Docs/design/user-stories.md)
+  - [Design: Architecture & Components](Docs/design/architecture.md)
