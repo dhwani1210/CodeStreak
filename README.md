@@ -6,6 +6,11 @@ Code Review App is a 5-minute daily habit that trains learners to read and revie
 - **Wiki**
   - [Wiki Home](../../wiki)
   - [Design (Wiki)](../../wiki/Design)
+  - [User Stories & Acceptance](../../wiki/Design#user-stories--acceptance)
+  - [Architecture & Components](../../wiki/Design#architecture--components)
+  - [Data & Content](../../wiki/Design#data--content)
+  - [Risks & Constraints](../../wiki/Design#risks--constraints)
+
   - [Proposal (Wiki)](../../wiki/Proposal) <!-- placeholder for Week 6 -->
 
 - **In-Repo Drafts (reviewed via PRs)**
