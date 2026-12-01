@@ -12,3 +12,4 @@ Code Review App is a 5-minute daily habit that trains learners to read and revie
   - [Design: User Stories & Acceptance](Docs/design/user-stories.md)
   - [Design: Architecture & Components](Docs/design/architecture.md)
   - [Design: Data & Content](Docs/design/Data-content.md)
+  - [Design: Risks & Constraints](Docs/design/risks-constraints.md)
