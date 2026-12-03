@@ -8,13 +8,13 @@ on:
   pull_request:
     paths:
       - "Docs/design/**"
-      - ".github/scripts/build_wiki.py"
+      - ".github/scripts/build-wiki.ts"
       - ".github/workflows/wiki-sync.yml"
   push:
     branches: [main]
     paths:
       - "Docs/design/**"
-      - ".github/scripts/build_wiki.py"
+      - ".github/scripts/build-wiki.ts"
       - ".github/workflows/wiki-sync.yml"
   workflow_dispatch:
 
@@ -38,8 +38,13 @@ jobs:
           repository: ${{ github.repository }}.wiki
           path: wiki
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24 # runs the .ts script directly (native type stripping)
+
       - name: Build wiki pages and check links
-        run: python3 .github/scripts/build_wiki.py . wiki "${{ github.repository }}" "${{ github.sha }}"
+        run: node .github/scripts/build-wiki.ts . wiki "${{ github.repository }}" "${{ github.sha }}"
 
       - name: Show wiki changes in run summary
         working-directory: wiki
