@@ -1,7 +1,8 @@
 name: Sync design docs to wiki
 
 # Rebuilds the wiki's Design, Proposal, Home and _Sidebar pages from Docs/design/.
-# PRs: build, check links, preview in the run summary. Push to main: also push to the wiki.
+# PRs and manual runs on other branches: build, check links, preview in the run summary.
+# Only runs on main push to the wiki, so unreviewed docs never go live.
 on:
   pull_request:
     paths:
@@ -46,10 +47,10 @@ jobs:
         run: node .github/scripts/build-wiki.ts . wiki "${{ github.repository }}" "${{ github.event.pull_request.head.sha || github.sha }}"
 
       - name: Show rendered Proposal page in run summary
-        if: github.event_name == 'pull_request'
+        if: github.ref != 'refs/heads/main'
         run: |
           {
-            echo "> **Proposal page preview.** Rendered from this PR; this is how the wiki page will look after merging. Jump links between sections may not work in this view."
+            echo "> **Proposal page preview.** Rendered from this branch; this is how the wiki page will look after merging. Jump links between sections may not work in this view."
             echo
             cat wiki/Proposal.md
             echo
@@ -71,7 +72,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit and push if changed
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         working-directory: wiki
         run: |
           git add Design.md Proposal.md Home.md _Sidebar.md
