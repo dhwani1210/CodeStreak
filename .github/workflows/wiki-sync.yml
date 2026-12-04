@@ -43,8 +43,21 @@ jobs:
         with:
           node-version: 24 # runs the .ts script directly (native type stripping)
 
+      # On PRs, link to the PR's head commit: github.sha is a temporary merge
+      # commit, so images and source links in the preview could stop loading.
       - name: Build wiki pages and check links
-        run: node .github/scripts/build-wiki.ts . wiki "${{ github.repository }}" "${{ github.sha }}"
+        run: node .github/scripts/build-wiki.ts . wiki "${{ github.repository }}" "${{ github.event.pull_request.head.sha || github.sha }}"
+
+      - name: Show rendered Proposal page in run summary
+        if: github.event_name == 'pull_request'
+        run: |
+          {
+            echo "> **Proposal page preview.** Rendered from this PR; this is how the wiki page will look after merging. Jump links between sections may not work in this view."
+            echo
+            cat wiki/Proposal.md
+            echo
+            echo "---"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Show wiki changes in run summary
         working-directory: wiki
