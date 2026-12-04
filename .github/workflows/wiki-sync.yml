@@ -1,0 +1,86 @@
+name: Sync design docs to wiki
+
+# Rebuilds the wiki's Design, Proposal, Home and _Sidebar pages from Docs/design/.
+# PRs and manual runs on other branches: build, check links, preview in the run summary.
+# Only runs on main push to the wiki, so unreviewed docs never go live.
+on:
+  pull_request:
+    paths:
+      - "Docs/design/**"
+      - ".github/scripts/build-wiki.ts"
+      - ".github/workflows/wiki-sync.yml"
+  push:
+    branches: [main]
+    paths:
+      - "Docs/design/**"
+      - ".github/scripts/build-wiki.ts"
+      - ".github/workflows/wiki-sync.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to push to the wiki repo
+
+concurrency:
+  group: wiki-sync-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Check out wiki
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}.wiki
+          path: wiki
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24 # runs the .ts script directly (native type stripping)
+
+      # On PRs, github.sha is a temporary merge commit; link to the head commit instead.
+      - name: Build wiki pages and check links
+        run: node .github/scripts/build-wiki.ts . wiki "${{ github.repository }}" "${{ github.event.pull_request.head.sha || github.sha }}"
+
+      - name: Show rendered Proposal page in run summary
+        if: github.ref != 'refs/heads/main'
+        run: |
+          {
+            echo "> **Proposal page preview.** Rendered from this branch; this is how the wiki page will look after merging. Jump links between sections may not work in this view."
+            echo
+            cat wiki/Proposal.md
+            echo
+            echo "---"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Show wiki changes in run summary
+        working-directory: wiki
+        run: |
+          {
+            echo "## Wiki changes this run would make"
+            if git diff --quiet; then
+              echo "No changes."
+            else
+              echo '```diff'
+              git diff
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push if changed
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        working-directory: wiki
+        run: |
+          git add Design.md Proposal.md Home.md _Sidebar.md
+          if git diff --cached --quiet; then
+            echo "Wiki already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: sync design docs from ${GITHUB_SHA::7}"
+          git push
