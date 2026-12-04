@@ -7,32 +7,7 @@ CodeStreak has three runtime parts and a separate content pipeline. Answer keys 
 - **Storage:** Supabase (Postgres database + Auth) with Row Level Security on every table.
 - **Content:** an AI drafts questions before launch, a teammate checks every answer key, then a seed script loads only approved questions. Nothing is generated live.
 
-```mermaid
----
-title: Answer keys and the service key never reach the browser
----
-flowchart LR
-  subgraph RUNTIME["Runtime"]
-    direction LR
-    BROWSER["Learner's browser<br/>phone or laptop"]
-    NEXT["Next.js app on Vercel<br/>checks answers, streaks, XP"]
-    SUPA["Supabase<br/>Postgres + Auth, RLS"]
-  end
-  subgraph PIPELINE["Content pipeline: before launch, never live"]
-    direction LR
-    LLM["LLM (Claude / Codex)<br/>drafts questions"]
-    REVIEW["Teammate review<br/>checks every answer key"]
-    SEED["Seed script<br/>loads approved questions"]
-  end
-  BROWSER <-->|"HTTPS"| NEXT
-  NEXT <-->|"service key"| SUPA
-  BROWSER -.->|"reads with the public key, limited by RLS"| SUPA
-  LLM --> REVIEW
-  REVIEW --> SEED
-  SEED -->|"approved questions only"| SUPA
-  classDef highlight fill:#E3EEFB,stroke:#1F6FD1,stroke-width:2px
-  class NEXT highlight
-```
+![System architecture: the learner's browser, the Next.js app on Vercel and Supabase at runtime, plus a content pipeline where an LLM drafts questions, a teammate reviews them and a seed script loads approved questions into Supabase](images/architecture.png)
 
 *Figure 4. System architecture · 3 runtime parts, 3-step content pipeline*
 
