@@ -1,9 +1,7 @@
 name: Sync design docs to wiki
 
 # Rebuilds the wiki's Design, Proposal, Home and _Sidebar pages from Docs/design/.
-# - Pull requests: build the pages, check every link, and show the wiki diff in
-#   the run summary. Nothing is pushed.
-# - Push to main (or a manual run from the Actions tab): same, then push to the wiki.
+# PRs: build, check links, preview in the run summary. Push to main: also push to the wiki.
 on:
   pull_request:
     paths:
@@ -43,8 +41,7 @@ jobs:
         with:
           node-version: 24 # runs the .ts script directly (native type stripping)
 
-      # On PRs, link to the PR's head commit: github.sha is a temporary merge
-      # commit, so images and source links in the preview could stop loading.
+      # On PRs, github.sha is a temporary merge commit; link to the head commit instead.
       - name: Build wiki pages and check links
         run: node .github/scripts/build-wiki.ts . wiki "${{ github.repository }}" "${{ github.event.pull_request.head.sha || github.sha }}"
 

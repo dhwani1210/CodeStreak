@@ -13,21 +13,13 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-// ---------------------------------------------------------------------------
-// Page contents
-// ---------------------------------------------------------------------------
-
-/**
- * One file on a wiki page.
- * - `num` set: the file gets its own sub-heading "<num> <file's H1>" (use "" for no number).
- * - `num` unset: the file's body sits directly under the section heading
- *   (single-file sections and section intros).
- */
+// With `num`, the file gets its own "### <num> <H1>" heading ("" = no number);
+// without it, the body sits straight under the section heading.
 type Part = { file: string; num?: string };
 type Section = { title: string; parts: Part[] };
 type Page = {
   name: "Design" | "Proposal";
-  dir: string; // repo folder the part paths are relative to
+  dir: string;
   header: (repo: string) => string[];
   sections: Section[];
 };
@@ -50,7 +42,6 @@ const DESIGN: Page = {
   ],
 };
 
-// Title block and team from the top of the proposal PDF (student numbers left out on purpose).
 const PROPOSAL_INTRO = (repo: string) => [
   "**A+ Monsters — DIGT1161 Design Proposal: CodeStreak**",
   "",
@@ -176,10 +167,6 @@ const PROPOSAL: Page = {
 const WIKI_PAGES = [DESIGN, PROPOSAL];
 const PAGES = ["Design.md", "Proposal.md", "Home.md", "_Sidebar.md"] as const;
 
-// ---------------------------------------------------------------------------
-// Markdown helpers
-// ---------------------------------------------------------------------------
-
 /** Approximate GitHub's heading anchors: lowercase, drop punctuation, spaces -> '-'. */
 function anchor(heading: string): string {
   return heading
@@ -241,19 +228,11 @@ function headingAnchorList(markdown: string): Array<[line: number, anchor: strin
   return list;
 }
 
-// ---------------------------------------------------------------------------
-// Build
-// ---------------------------------------------------------------------------
-
 // Links to other built docs are written as placeholders first, because a
 // heading's anchor depends on every heading above it on the page.
 const PLACEHOLDER = /\u0000DOC:([^\u0000#]+)(?:#([^\u0000]*))?\u0000/g;
 
-/**
- * Rewrite relative links and images in one doc:
- * - links to another built doc -> placeholder, resolved to a wiki anchor later
- * - other links -> blob URL at this commit; images -> raw URL at this commit
- */
+/** Links to built docs -> placeholders; other links -> blob URLs; images -> raw URLs. */
 function rewriteLinks(text: string, srcFile: string, built: Set<string>, repo: string, sha: string): string {
   return text.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g, (whole, bang: string, label: string, target: string) => {
     if (/^(https?:|mailto:|#)/.test(target)) return whole;
@@ -282,7 +261,7 @@ function readDoc(repoRoot: string, repoPath: string): string {
 function build(repoRoot: string, wikiDir: string, repo: string, sha: string): void {
   const built = new Set(WIKI_PAGES.flatMap((p) => p.sections.flatMap((s) => s.parts.map((x) => `${p.dir}/${x.file}`))));
 
-  // Pass 1: assemble each page, remembering the line of every heading we add.
+  // Pass 1: assemble pages, noting the line of each heading we add.
   const pages = WIKI_PAGES.map((p) => {
     const lines = [...p.header(repo)];
     const marks: Array<[key: string, line: number]> = [];
@@ -311,7 +290,7 @@ function build(repoRoot: string, wikiDir: string, repo: string, sha: string): vo
     return { page: p, lines, marks };
   });
 
-  // Pass 2: work out each heading's anchor, then resolve doc placeholders.
+  // Pass 2: resolve placeholders to heading anchors.
   const docAnchor = new Map<string, [page: string, anchor: string]>();
   const navAnchors = new Map<string, Array<[string, string]>>();
   for (const { page, lines, marks } of pages) {
@@ -354,10 +333,6 @@ function build(repoRoot: string, wikiDir: string, repo: string, sha: string): vo
     writeFileSync(path.join(wikiDir, filename), out[filename].join("\n").trimEnd() + "\n", "utf8");
   }
 }
-
-// ---------------------------------------------------------------------------
-// Link check
-// ---------------------------------------------------------------------------
 
 function checkLinks(repoRoot: string, wikiDir: string, repo: string, sha: string): string[] {
   const anchorsOf = new Map<string, Set<string>>();
