@@ -1,6 +1,6 @@
 name: Sync design docs to wiki
 
-# Rebuilds the wiki's Design, Home and _Sidebar pages from Docs/design/*.md.
+# Rebuilds the wiki's Design, Proposal, Home and _Sidebar pages from Docs/design/.
 # - Pull requests: build the pages, check every link, and show the wiki diff in
 #   the run summary. Nothing is pushed.
 # - Push to main (or a manual run from the Actions tab): same, then push to the wiki.
@@ -64,7 +64,7 @@ jobs:
         if: github.event_name != 'pull_request'
         working-directory: wiki
         run: |
-          git add Design.md Home.md _Sidebar.md
+          git add Design.md Proposal.md Home.md _Sidebar.md
           if git diff --cached --quiet; then
             echo "Wiki already up to date."
             exit 0
