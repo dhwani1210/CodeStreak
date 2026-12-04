@@ -30,6 +30,9 @@ const DESIGN: Page = {
   header: (repo) => [
     "# Design",
     "",
+    "CodeStreak's design document. Each section below was written in the repo under `Docs/design/`, " +
+      "reviewed and merged through a pull request, then published here.",
+    "",
     `_Generated from [\`Docs/design/\`](https://github.com/${repo}/tree/main/Docs/design) ` +
       "by the wiki sync workflow. Edit the files in the repo, not this page._",
   ],
@@ -305,21 +308,25 @@ function build(repoRoot: string, wikiDir: string, repo: string, sha: string): vo
     navAnchors.set(page.name, sectionAnchors);
   }
 
+  // Full URLs: relative links break when the wiki is opened at its root (/wiki).
+  const wikiUrl = `https://github.com/${repo}/wiki`;
   const out: Record<string, string[]> = {};
   for (const { page, lines } of pages) {
     const text = lines.join("\n").replace(PLACEHOLDER, (_m, repoPath: string, frag: string | undefined) => {
       const [targetPage, a] = docAnchor.get(repoPath)!;
       const hash = frag || a;
-      return targetPage === page.name ? `#${hash}` : `./${targetPage}#${hash}`;
+      return targetPage === page.name ? `#${hash}` : `${wikiUrl}/${targetPage}#${hash}`;
     });
     out[`${page.name}.md`] = text.split("\n");
   }
 
   const navList = (name: string, indent: string) =>
-    navAnchors.get(name)!.map(([t, a]) => `${indent}- [${t}](./${name}#${a})`);
+    navAnchors.get(name)!.map(([t, a]) => `${indent}- [${t}](${wikiUrl}/${name}#${a})`);
 
   out["Home.md"] = [
-    "# Project Wiki",
+    "# CodeStreak Wiki",
+    "",
+    "CodeStreak is a 5-minute daily habit that trains learners to read and review code, with their study group sharing a streak.",
     "",
     "## Design (jump to sections)",
     ...navList("Design", ""),
@@ -327,7 +334,13 @@ function build(repoRoot: string, wikiDir: string, repo: string, sha: string): vo
     "## Proposal (jump to sections)",
     ...navList("Proposal", ""),
   ];
-  out["_Sidebar.md"] = ["- [[Home]]", "- [[Design]]", ...navList("Design", "  "), "- [[Proposal]]", ...navList("Proposal", "  ")];
+  out["_Sidebar.md"] = [
+    `- [Home](${wikiUrl}/Home)`,
+    `- [Design](${wikiUrl}/Design)`,
+    ...navList("Design", "  "),
+    `- [Proposal](${wikiUrl}/Proposal)`,
+    ...navList("Proposal", "  "),
+  ];
 
   for (const filename of PAGES) {
     writeFileSync(path.join(wikiDir, filename), out[filename].join("\n").trimEnd() + "\n", "utf8");
@@ -345,6 +358,7 @@ function checkLinks(repoRoot: string, wikiDir: string, repo: string, sha: string
       .filter((f) => f.endsWith(".md"))
       .map((f) => f.slice(0, -3)),
   );
+  const wikiUrl = `https://github.com/${repo}/wiki`;
   const repoUrl = new RegExp(`^https://github\\.com/${repo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/(?:blob|tree|raw)/${sha}/`);
   const problems: string[] = [];
 
@@ -353,11 +367,12 @@ function checkLinks(repoRoot: string, wikiDir: string, repo: string, sha: string
     const text = readFileSync(path.join(wikiDir, page), "utf8");
     for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
       let ok: boolean;
-      const local = /^\.\/([^#]+)#(.+)$/.exec(target);
+      const wiki = target.startsWith(wikiUrl + "/") ? target.slice(wikiUrl.length + 1).split("#") : null;
       if (target.startsWith("#")) {
         ok = anchorsOf.get(self)?.has(target.slice(1)) ?? false;
-      } else if (local && anchorsOf.has(local[1])) {
-        ok = anchorsOf.get(local[1])!.has(local[2]);
+      } else if (wiki) {
+        const [name, frag] = wiki;
+        ok = frag === undefined ? wikiPages.has(name) : (anchorsOf.get(name)?.has(frag) ?? false);
       } else if (repoUrl.test(target)) {
         const repoPath = decodeURIComponent(target.replace(repoUrl, "").split("#")[0]);
         ok = existsSync(path.join(repoRoot, repoPath));
